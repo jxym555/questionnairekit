@@ -32,7 +32,17 @@
   summary { cursor:pointer; font-weight:600; }
   details p { margin: 10px 0 0; color: var(--muted); }
   .how ol { padding-left: 20px; }
-  footer { margin-top: 56px; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 56px; font-size: 13px; color: var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  footer a { color: var(--muted); }
+  .sample { width:100%; border-collapse:collapse; font-size:14px; background:var(--card); border:1px solid var(--line); margin: 8px 0 6px; }
+  .sample th, .sample td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  .sample th { background:#f3f1ec; font-weight:600; }
+  .sample code { font-size:12px; color:var(--accent); word-break:break-all; }
+  .flag { background:#fff6d6; }
+  .founder { display:flex; gap:16px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .avatar { flex:0 0 56px; height:56px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; }
+  .founder p { margin: 0 0 8px; }
+  .scroll { overflow-x:auto; }
 </style>
 </head>
 <body>
@@ -49,7 +59,7 @@
   </ul>
 
   <div class="price" id="pricing">
-    <p class="small">Founding offer — limited to the first 20 teams</p>
+    <p class="small">Founding price for the first 20 teams we build this with</p>
     <p><span class="big">US$299/year</span><span class="strike">US$588/yr</span></p>
     <p>Normally US$49/month. Lock in the founding price for as long as you stay subscribed.</p>
     <p>First version delivered within 3 weeks. <strong>Got a questionnaire due now?</strong> Send it after you pre-order and we'll do your first one with you (by hand plus AI) this week.</p>
@@ -65,6 +75,18 @@
   <div class="refund">
     <strong>Refund promise:</strong> if QuestionnaireKit doesn't save you at least 10 hours on your first questionnaire, email us and we refund the full US$299. No forms, no argument.
   </div>
+
+  <section>
+    <h2>What you get back</h2>
+    <p>Real output from our prototype, run on a demo company's past questionnaire and policies. Every answer names the passage it came from; anything without a source is left blank and highlighted for you, never guessed.</p>
+    <div class="scroll"><table class="sample">
+      <tr><th>Buyer's question</th><th>Drafted answer</th><th>Source cited</th></tr>
+      <tr><td>Is all customer data encrypted at rest? Describe the algorithm and key management.</td><td>Yes. All customer data is stored in AWS RDS (PostgreSQL) and S3 with AES-256 encryption at rest using AWS KMS-managed keys.</td><td><code>past_questionnaire_acme.csv:row2</code></td></tr>
+      <tr><td>Do you hold a current SOC 2 Type II report?</td><td>No. We do not yet have a SOC 2 report. We follow the controls in our Information Security Policy and plan a SOC 2 Type I audit in 2027.</td><td><code>past_questionnaire_acme.csv:row5</code></td></tr>
+      <tr class="flag"><td>Are background checks performed on employees?</td><td><em>No source found in your documents. Flagged for you to answer.</em></td><td>none</td></tr>
+    </table></div>
+    <p class="small">The returned file is the buyer's own spreadsheet, plus a "sources" sheet quoting each cited passage so you can check claims in seconds.</p>
+  </section>
 
   <section class="how">
     <h2>How it works</h2>
@@ -84,16 +106,28 @@
   <details data-track="faq_open"><summary>Which formats does it handle?</summary>
     <p>Excel (.xlsx) and CSV questionnaires, including SIG Lite-style and CAIQ-style sheets and custom buyer spreadsheets. Portal-only questionnaires: export them to Excel or copy the questions in; answers come back ready to paste.</p></details>
   <details data-track="faq_open"><summary>What happens to our security documents?</summary>
-    <p>They're used only to draft your answers. They are not used to train models, and you can ask us to delete them at any time. Our own subprocessors are listed on our trust page.</p></details>
+    <p>They're used only to draft your answers, are not used to train models, and are deleted within 30 days of delivering your questionnaire, or sooner if you ask. Our own security practices and subprocessors are on our <a href="security.html">security page</a>.</p></details>
   <details data-track="faq_open"><summary>Why pre-order instead of a free trial?</summary>
     <p>We're building this with the first 20 teams. Pre-ordering gets you the founding price, a say in what we build first, and your first questionnaire done with us this week. The 10-hour refund promise means you carry no risk.</p></details>
   <details data-track="faq_open"><summary>How is this different from Vanta, Conveyor or Loopio?</summary>
     <p>Those are built for mid-market security teams and priced in the thousands per year, often behind a demo. QuestionnaireKit is self-serve and priced for a 3-person company that gets a handful of questionnaires a year.</p></details>
 
+  <h2>Who's building this</h2>
+  <div class="founder">
+    <div class="avatar" aria-hidden="true">SJ</div>
+    <div>
+      <p><strong>Siyan Jiang</strong>, founder of Omnisoft Ltd, Christchurch, New Zealand.</p>
+      <p>I'm building QuestionnaireKit with a handful of small SaaS teams before opening it up. If you pre-order, you'll deal with me directly: I'll reply to your email within one working day and do your first questionnaire with you.</p>
+      <p class="small">Email: <a href="mailto:omnisoft9@gmail.com">omnisoft9@gmail.com</a></p>
+    </div>
+  </div>
+
   <p style="margin-top:32px"><a class="cta" href="https://buy.stripe.com/3cI14m0BWc0wfNj6rg2wU01" data-track="preorder_click" data-placement="footer">Pre-order — US$299/yr with refund promise</a></p>
 
   <footer>
-    QuestionnaireKit · Questions? <a href="mailto:omnisoft9@gmail.com">omnisoft9@gmail.com</a>
+    QuestionnaireKit is made by Omnisoft Ltd, Christchurch, New Zealand ·
+    <a href="mailto:omnisoft9@gmail.com">omnisoft9@gmail.com</a> ·
+    <a href="security.html">Security</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Pre-order terms</a>
   </footer>
 </main>
 

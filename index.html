@@ -81,9 +81,10 @@
     <p>Real output from our prototype, run on a demo company's past questionnaire and policies. Every answer names the passage it came from; anything without a source is left blank and highlighted for you, never guessed.</p>
     <div class="scroll"><table class="sample">
       <tr><th>Buyer's question</th><th>Drafted answer</th><th>Source cited</th></tr>
-      <tr><td>Is all customer data encrypted at rest? Describe the algorithm and key management.</td><td>Yes. All customer data is stored in AWS RDS (PostgreSQL) and S3 with AES-256 encryption at rest using AWS KMS-managed keys.</td><td><code>past_questionnaire_acme.csv:row2</code></td></tr>
+      <tr><td>Is MFA required for all employees accessing production?</td><td>Yes. MFA is enforced through Google Workspace SSO for AWS, GitHub and all admin tools. Production access follows least privilege, and only the two founding engineers hold production access.</td><td><code>past_questionnaire_acme.csv:row4</code><br><code>information_security_policy.md#2</code></td></tr>
       <tr><td>Do you hold a current SOC 2 Type II report?</td><td>No. We do not yet have a SOC 2 report. We follow the controls in our Information Security Policy and plan a SOC 2 Type I audit in 2027.</td><td><code>past_questionnaire_acme.csv:row5</code></td></tr>
-      <tr class="flag"><td>Are background checks performed on employees?</td><td><em>No source found in your documents. Flagged for you to answer.</em></td><td>none</td></tr>
+      <tr><td>Are background checks performed on employees?</td><td>Yes. Background checks are performed for all employees before their start date.</td><td><code>information_security_policy.md#6</code></td></tr>
+      <tr class="flag"><td>Do you have a documented business continuity plan tested in the last 12 months?</td><td><em>No source found in your documents. Flagged for you to answer.</em></td><td>none</td></tr>
     </table></div>
     <p class="small">The returned file is the buyer's own spreadsheet, plus a "sources" sheet quoting each cited passage so you can check claims in seconds.</p>
   </section>
